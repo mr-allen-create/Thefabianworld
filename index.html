@@ -1,3 +1,18 @@
+<style>
+  /* Default light mode styles */
+body {
+  background-color: white;
+  color: black;
+  transition: background-color 0.2s, color 0.2s; /* Optional smooth fade */
+}
+
+/* Dark mode styles */
+body.dark-theme {
+  background-color: black;
+  color: white;
+}
+
+</style>
 <header>
   <img src="iamtheicon.gif" alt="The Fabian World Icon" width="40" height="40">
   <h1>THE FABIAN WORLD!!!!</h1>
@@ -9,4 +24,19 @@
   </nav>
 </header>
 
-<script></script>
+<script>
+  const darkModeBtn = document.getElementById('darkMode');
+
+darkModeBtn.addEventListener('click', () => {
+  // Toggle the class on the body
+  document.body.classList.toggle('dark-theme');
+  
+  // Optional: Swap the icon between moon and sun
+  if (document.body.classList.contains('dark-theme')) {
+    darkModeBtn.textContent = '☀️';
+  } else {
+    darkModeBtn.textContent = '🌑';
+  }
+});
+
+</script>
